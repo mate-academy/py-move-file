@@ -12,13 +12,16 @@ def move_file(command: str) -> None:
     if source == destination:
         return
 
+    # If destination ends with "/", it's a directory — join source file name
     if destination.endswith("/"):
-        destination = destination + os.path.basename(source)
+        destination = os.path.join(destination, os.path.basename(source))
 
+    # Create all intermediate directories for the destination path
     destination_dir = os.path.dirname(destination)
     if destination_dir:
         os.makedirs(destination_dir, exist_ok=True)
 
+    # Read source content, write to destination, remove source
     with open(source, "rb") as file_in:
         content = file_in.read()
 
