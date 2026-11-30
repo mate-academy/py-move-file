@@ -7,9 +7,12 @@ def move_file(command: str) -> None:
         raise ValueError
     _, source_path, destination_path = parts
     if destination_path.endswith("/"):
-        destination_path = destination_path[:-1]
+        target_dir_path = (
+            destination_path if destination_path == "/"
+            else destination_path[:-1]
+        )
         target_file_path = os.path.join(
-            destination_path, os.path.basename(source_path)
+            target_dir_path, os.path.basename(source_path)
         )
     else:
         target_file_path = destination_path
