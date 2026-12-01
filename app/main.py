@@ -8,27 +8,20 @@ def move_file(command: str) -> None:
 
     source, destination = parts[1], parts[2]
 
-    # A trailing "/" means the destination is a directory,
-    # so keep the original file name inside it.
-    if destination.endswith("/"):
-        destination += os.path.basename(source)
+    separators = ("/", os.sep) + ((os.altsep,) if os.altsep else ())
+    if destination.endswith(separators):
+        destination = os.path.join(destination, os.path.basename(source))
 
-    # Create each directory level only if it doesn't exist yet.
-    *directories, _ = destination.split("/")
-    current = ""
-    for part in directories:
-        if not part:
-            continue
-        current = os.path.join(current, part) if current else part
-        if not os.path.isdir(current):
-            os.mkdir(current)
+    destination = os.path.normpath(destination)
 
-    # Copy the contents to the destination.
+    destination_dir = os.path.dirname(destination)
+    if destination_dir:
+        os.makedirs(destination_dir, exist_ok=True)
+
     with open(source, "rb") as src:
         data = src.read()
     with open(destination, "wb") as dst:
         dst.write(data)
 
-    # Remove the source (unless source and destination are the same file).
     if os.path.abspath(source) != os.path.abspath(destination):
         os.remove(source)
