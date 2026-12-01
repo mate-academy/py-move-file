@@ -6,12 +6,14 @@ def move_file(command: str) -> None:
     if len(parts) != 3 or parts[0] != "mv":
         raise ValueError("Usage: mv <source> <destination>")
 
-    source, destination = parts[1], parts[2]
+    # Treat both "/" and "\" as path separators on any platform.
+    source = parts[1].replace("\\", "/")
+    destination = parts[2].replace("\\", "/")
 
-    separators = ("/", os.sep) + ((os.altsep,) if os.altsep else ())
-    if destination.endswith(separators):
+    if destination.endswith("/"):
         destination = os.path.join(destination, os.path.basename(source))
 
+    source = os.path.normpath(source)
     destination = os.path.normpath(destination)
 
     destination_dir = os.path.dirname(destination)
