@@ -17,8 +17,10 @@ def move_file(command: str) -> None:
 
 
 def _create_path(path: str) -> None:
-    parts = os.path.normpath(path).split(os.sep)
-    current_path = ""
+    normalized = os.path.normpath(path)
+    drive, tail = os.path.splitdrive(normalized)
+    parts = tail.split(os.sep)
+    current_path = drive + os.sep if os.path.isabs(normalized) else drive
     for index, part in enumerate(parts):
         if part == "" or index == len(parts) - 1:
             continue
