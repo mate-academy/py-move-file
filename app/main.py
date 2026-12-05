@@ -17,7 +17,7 @@ def move_file(command: str) -> None:
 
 
 def _create_path(path: str) -> None:
-    parts = path.split("/")
+    parts = os.path.normpath(path).split(os.sep)
     current_path = ""
     for index, part in enumerate(parts):
         if part == "" or index == len(parts) - 1:
