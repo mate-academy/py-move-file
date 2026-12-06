@@ -26,7 +26,10 @@ def move_file(command: str) -> None:
 
             full_path = split_command[2]
             if full_path[-1] == "/":
-                full_path += split_command[1].split("/")[-1]
+                full_path = os.path.join(
+                    split_command[2],
+                    split_command[1].split("/")[-1]
+                )
 
             with open(full_path, "w") as file:
                 file.write("".join(data))
