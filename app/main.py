@@ -5,7 +5,11 @@ def move_file(command: str) -> None:
     parts = command.split()
     if len(parts) != 3:
         return
+
     file_operation, source_file, file_destination = parts
+
+    if file_operation != "mv":
+        return
 
     if not os.path.isfile(source_file):
         return
