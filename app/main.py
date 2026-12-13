@@ -12,9 +12,10 @@ def move_file(command: str) -> None:
     actual_directory = ""
     for index, directory in enumerate(directory_list):
         if index == len_directory - 1:
+            created_file = command_list[2]
             if directory == "":
-                command_list[2] = command_list[2] + command_list[1]
-            with (open(command_list[2], "w") as new_file,
+                created_file += command_list[1].split("/")[-1]
+            with (open(created_file, "w") as new_file,
                   open(command_list[1], "r") as old_file):
                 new_file.write(old_file.read())
             os.remove(command_list[1])
