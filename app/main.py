@@ -10,7 +10,7 @@ def move_file(command: str) -> None:
         splitted_dir_arr = splitted_command[2].split("/")[:-1]
 
         if splitted_dir_arr:
-            os.makedirs("/".join(splitted_dir_arr), exist_ok=True)
+            os.makedirs(os.path.join(*splitted_dir_arr), exist_ok=True)
 
         if splitted_command[2].endswith("/"):
             destination_path = splitted_command[2] + os.path.basename(
