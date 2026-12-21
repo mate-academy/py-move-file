@@ -12,8 +12,8 @@ def move_file(command: str) -> None:
     if dir_path:
         os.makedirs(dir_path, exist_ok=True)
 
-    with open(source, "r") as file_in:
+    with open(source, "rb") as file_in:
         content = file_in.read()
-        with open(destination, "w") as file_out:
+        with open(destination, "wb") as file_out:
             file_out.write(content)
     os.remove(source)
