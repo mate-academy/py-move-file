@@ -7,7 +7,7 @@ def move_file(command: str) -> None:
         return
     _, source, destination = parts
     if destination.endswith("/"):
-        destination = os.path.join(destination, source)
+        destination = os.path.join(destination, os.path.basename(source))
     dir_path = os.path.dirname(destination)
     if dir_path:
         os.makedirs(dir_path, exist_ok=True)
