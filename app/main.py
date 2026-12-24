@@ -3,15 +3,24 @@ import os
 
 def move_file(command: str) -> None:
     data = command.split(" ")
-    source = data[1]
-    destination = data[2]
 
-    if destination[-1] == "/":
-        os.makedirs(destination, exist_ok=True)
-        destination = os.path.join(destination, os.path.basename(source))
+    if len(data) != 3 or data[0] != "mv":
+        return
 
-    dest_dir = os.path.dirname(destination)
-    if dest_dir:
-        os.makedirs(dest_dir, exist_ok=True)
+    _, input_file, output_file = data
 
-    os.rename(source, destination)
+    if output_file[-1] == "/":
+        os.makedirs(output_file, exist_ok=True)
+        output_file = os.path.join(output_file, os.path.basename(input_file))
+    else:
+        end_dir = os.path.dirname(output_file)
+        if end_dir:
+            os.makedirs(end_dir, exist_ok=True)
+
+    with open(input_file, "r") as file_in:
+        content = file_in.read()
+
+    with open(output_file, "w") as file_out:
+        file_out.write(content)
+
+    os.remove(input_file)
