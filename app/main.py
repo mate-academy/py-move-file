@@ -3,15 +3,14 @@ import os
 
 def move_file(command: str) -> None:
     parts = command.split()
-
     if len(parts) != 3 or parts[0] != "mv":
         raise ValueError(
             "Invalid command. Expected format: mv <source> <target>"
         )
     _, source, target = parts
 
-    if target.endswith("/"):
-        directory = target.rstrip("/")
+    if target.endswith(("/", "\\")) or os.path.isdir(target):
+        directory = target.rstrip("\\")
         filename = os.path.basename(source)
         target = os.path.join(directory, filename)
 
@@ -20,7 +19,9 @@ def move_file(command: str) -> None:
     if directory:
         current_path = ""
 
-        for folder in directory.split("/"):
+        normalized_directory = os.path.normpath(directory)
+
+        for folder in normalized_directory.split(os.sep):
             current_path = os.path.join(current_path, folder)
 
             if not os.path.exists(current_path):
