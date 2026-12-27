@@ -10,7 +10,7 @@ def move_file(command: str) -> None:
     _, source, target = parts
 
     if target.endswith(("/", "\\")) or os.path.isdir(target):
-        directory = target.rstrip("/, \\")
+        directory = target.rstrip("/\\")
         filename = os.path.basename(source)
         target = os.path.join(directory, filename)
 
