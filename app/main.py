@@ -10,22 +10,13 @@ def move_file(command: str) -> None:
     _, source, target = parts
 
     if target.endswith(("/", "\\")) or os.path.isdir(target):
-        directory = target.rstrip("\\")
+        directory = target.rstrip("/, \\")
         filename = os.path.basename(source)
         target = os.path.join(directory, filename)
 
-    directory = os.path.dirname(target)
-
+    directory = os.path.dirname(os.path.normpath(target))
     if directory:
-        current_path = ""
-
-        normalized_directory = os.path.normpath(directory)
-
-        for folder in normalized_directory.split(os.sep):
-            current_path = os.path.join(current_path, folder)
-
-            if not os.path.exists(current_path):
-                os.mkdir(current_path)
+        os.makedirs(directory, exist_ok=True)
 
     with open(source, "r") as file:
         content = file.read()
