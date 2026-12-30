@@ -7,7 +7,7 @@ def move_file(command: str) -> None:
         return
 
     if dest.endswith("/"):
-        dest += os.path.basename(source)
+        dest = os.path.join(dest, os.path.basename(source))
 
     with open(source, "rb") as f:
         data = f.read()
