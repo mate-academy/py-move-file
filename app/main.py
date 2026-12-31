@@ -25,7 +25,7 @@ def move_file(command: str) -> None:
         for part in dst_dir.split("/"):
             if not part:
                 continue
-            current_path = f"{current_path}/{part}" if current_path else part
+            current_path = os.path.join(current_path, part)
             try:
                 os.mkdir(current_path)
             except FileExistsError:
